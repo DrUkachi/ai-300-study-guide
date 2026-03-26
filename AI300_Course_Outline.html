@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-300 Exam Prep: Course Outline</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c23;
+    --border: #1e2330;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --accent3: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --pass: #10b981;
+    --warn: #f59e0b;
+    --tag-bg: #1e2330;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+  header {
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+  }
+  .exam-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #f1f5f9;
+    margin-bottom: 0.5rem;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 0.4rem;
+  }
+  .meta-grid {
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .meta-cell {
+    background: var(--surface);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .meta-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .meta-val { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+  .meta-val.green { color: var(--pass); }
+  .meta-val.blue { color: var(--accent); }
+  .meta-val.yellow { color: var(--warn); }
+
+  .links-bar {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .quicklink {
+    font-size: 0.72rem;
+    text-decoration: none;
+    color: var(--accent2);
+    background: rgba(6,182,212,0.06);
+    border: 1px solid rgba(6,182,212,0.18);
+    padding: 0.4rem 0.9rem;
+    border-radius: 3px;
+    transition: background 0.15s, border-color 0.15s;
+    letter-spacing: 0.05em;
+  }
+  .quicklink:hover { background: rgba(6,182,212,0.15); border-color: var(--accent2); }
+  .quicklink.purple { color: var(--accent3); background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.18); }
+  .quicklink.purple:hover { background: rgba(139,92,246,0.15); border-color: var(--accent3); }
+
+  .section-wrap { max-width: 900px; margin: 0 auto; }
+  .domain {
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .domain-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--border);
+    min-width: 2.4rem;
+    line-height: 1;
+  }
+  .domain-info { flex: 1; }
+  .domain-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.2rem;
+  }
+  .domain-pct {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+  .pct-blue { background: rgba(59,130,246,0.12); color: var(--accent); border: 1px solid rgba(59,130,246,0.25); }
+  .pct-cyan { background: rgba(6,182,212,0.1); color: var(--accent2); border: 1px solid rgba(6,182,212,0.2); }
+  .pct-purple { background: rgba(139,92,246,0.1); color: var(--accent3); border: 1px solid rgba(139,92,246,0.2); }
+  .pct-green { background: rgba(16,185,129,0.1); color: var(--pass); border: 1px solid rgba(16,185,129,0.2); }
+  .pct-yellow { background: rgba(245,158,11,0.1); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+  .chevron { color: var(--muted); font-size: 0.8rem; transition: transform 0.2s; }
+  .domain-header.open .chevron { transform: rotate(180deg); }
+  .domain-body { display: none; padding: 1.2rem 1.4rem 1.4rem; }
+  .domain-body.open { display: block; }
+
+  .subdomain { margin-bottom: 1.4rem; }
+  .subdomain:last-child { margin-bottom: 0; }
+  .subdomain-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .bullet {
+    width: 5px; height: 5px; background: var(--border);
+    border-radius: 50%; margin-top: 0.55em; flex-shrink: 0;
+  }
+  .topic-item a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .topic-item a:hover { color: var(--accent); border-color: var(--accent); }
+  .topic-item .no-link { color: var(--text); opacity: 0.75; }
+
+  .resource-section {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .res-header {
+    background: var(--surface2);
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .res-card {
+    background: var(--surface);
+    padding: 1.1rem 1.3rem;
+  }
+  .res-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .res-link {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    text-decoration: none;
+    margin-bottom: 0.2rem;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+  }
+  .res-link:hover { opacity: 1; }
+
+  footer {
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="exam-tag">Microsoft Certification · Beta Exam</div>
+  <h1><span>AI-300</span> Course Outline</h1>
+  <p>Operationalizing Machine Learning &amp; Generative AI Solutions</p>
+  <p class="subtitle">Prepared from official Microsoft Learn study guide · March 2026</p>
+</header>
+
+<div class="meta-grid">
+  <div class="meta-cell">
+    <span class="meta-label">Exam Code</span>
+    <span class="meta-val blue">AI-300</span>
+  </div>
+  <div class="meta-cell">
+    <span class="meta-label">Passing Score</span>
+    <span class="meta-val green">700 / 1000</span>
+  </div>
+  <div class="meta-cell">
+    <span class="meta-label">Duration</span>
+    <span class="meta-val">~100 min</span>
+  </div>
+  <div class="meta-cell">
+    <span class="meta-label">Status</span>
+    <span class="meta-val yellow">Beta (GA: May 2026)</span>
+  </div>
+  <div class="meta-cell">
+    <span class="meta-label">Certification</span>
+    <span class="meta-val">MLOps Engineer Associate</span>
+  </div>
+</div>
+
+<div class="links-bar">
+  <a class="quicklink" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300" target="_blank">📋 Official Study Guide</a>
+  <a class="quicklink" href="https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/" target="_blank">🏅 Certification Page</a>
+  <a class="quicklink" href="https://learn.microsoft.com/en-us/azure/machine-learning/?view=azureml-api-2" target="_blank">📖 AML Docs</a>
+  <a class="quicklink" href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank">📖 Foundry Docs</a>
+  <a class="quicklink purple" href="https://aka.ms/examdemo" target="_blank">🖥 Exam Sandbox</a>
+  <a class="quicklink purple" href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/" target="_blank">📺 Exam Readiness Zone</a>
+</div>
+
+<div class="section-wrap">
+
+  <!-- DOMAIN 1 -->
+  <div class="domain">
+    <div class="domain-header open" onclick="toggle(this)">
+      <div class="domain-num">01</div>
+      <div class="domain-info">
+        <div class="domain-title">Design &amp; Implement an MLOps Infrastructure</div>
+        <span class="domain-pct pct-blue">15–20% of exam</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="domain-body open">
+      <div class="subdomain">
+        <div class="subdomain-title">Create &amp; Manage Resources in a Machine Learning Workspace</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-workspace?view=azureml-api-2" target="_blank">Create and manage a workspace</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-datastore?view=azureml-api-2" target="_blank">Create and manage datastores</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-compute-target?view=azureml-api-2" target="_blank">Create and manage compute targets</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-assign-roles?view=azureml-api-2" target="_blank">Configure identity and access management for workspaces</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Create &amp; Manage Assets in a Machine Learning Workspace</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-data-assets?view=azureml-api-2" target="_blank">Create and manage data assets</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-environments?view=azureml-api-2" target="_blank">Create and manage environments</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-component?view=azureml-api-2" target="_blank">Create and manage components</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-machine-learning-registries-mlops?view=azureml-api-2" target="_blank">Share assets across workspaces using registries</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Infrastructure as Code (IaC) for Machine Learning</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-github-actions-machine-learning?view=azureml-api-2" target="_blank">Configure GitHub integration with Machine Learning (secure access)</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-workspace-bicep?view=azureml-api-2" target="_blank">Deploy ML workspaces using Bicep and Azure CLI</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-setup-mlops-github-azure-ml?view=azureml-api-2" target="_blank">Automate resource provisioning with GitHub Actions workflows</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-secure-workspace-vnet?view=azureml-api-2" target="_blank">Restrict network access to ML workspaces</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-train-model-git-integration?view=azureml-api-2" target="_blank">Manage source control for ML projects using Git</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 2 -->
+  <div class="domain">
+    <div class="domain-header" onclick="toggle(this)">
+      <div class="domain-num">02</div>
+      <div class="domain-info">
+        <div class="domain-title">Implement ML Model Lifecycle &amp; Operations</div>
+        <span class="domain-pct pct-cyan">25–30% of exam · Highest weight</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="domain-body">
+      <div class="subdomain">
+        <div class="subdomain-title">Orchestrate Model Training</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-mlflow?view=azureml-api-2" target="_blank">Configure experiment tracking with MLflow</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-automated-ml?view=azureml-api-2" target="_blank">Use automated machine learning to explore optimal models</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-run-jupyter-notebooks?view=azureml-api-2" target="_blank">Use notebooks for experimentation and exploration</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?view=azureml-api-2" target="_blank">Automate hyperparameter tuning (Sweep Jobs)</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-train-model?view=azureml-api-2" target="_blank">Run model training scripts</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-distributed-training?view=azureml-api-2" target="_blank">Manage distributed training for large/deep learning models</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-ml-pipelines?view=azureml-api-2" target="_blank">Implement training pipelines</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-compare-jobs?view=azureml-api-2" target="_blank">Compare model performance across jobs</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Model Registration &amp; Versioning</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models-mlflow?view=azureml-api-2" target="_blank">Register an MLflow model</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2" target="_blank">Evaluate a model using Responsible AI principles</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models?view=azureml-api-2" target="_blank">Manage model lifecycle including archiving models</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Deploy ML Models for Production</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints?view=azureml-api-2" target="_blank">Deploy models as real-time or batch endpoints (managed inference)</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-troubleshoot-online-endpoints?view=azureml-api-2" target="_blank">Test and troubleshoot model endpoints</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints?view=azureml-api-2" target="_blank">Implement progressive rollout and safe rollback strategies</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Monitor &amp; Maintain ML Models in Production</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-datasets?view=azureml-api-2" target="_blank">Detect and analyze data drift</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring?view=azureml-api-2" target="_blank">Monitor performance metrics of models deployed to production</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-online-endpoints?view=azureml-api-2" target="_blank">Configure retraining or alert triggers when thresholds are exceeded</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 3 -->
+  <div class="domain">
+    <div class="domain-header" onclick="toggle(this)">
+      <div class="domain-num">03</div>
+      <div class="domain-info">
+        <div class="domain-title">Design &amp; Implement a GenAIOps Infrastructure</div>
+        <span class="domain-pct pct-purple">20–25% of exam</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="domain-body">
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Foundry Environments &amp; Platform Configuration</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/create-projects?view=foundry-classic" target="_blank">Create and configure Foundry resources and project environments</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/rbac-ai-studio?view=foundry-classic" target="_blank">Configure identity and access management — managed identities and RBAC</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/configure-private-link?view=foundry-classic" target="_blank">Implement network security and private networking configurations</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-azure-ai-hub?view=foundry-classic" target="_blank">Deploy infrastructure using Bicep templates and Azure CLI</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Deploy &amp; Manage Foundation Models for Production</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/deployments-overview?view=foundry-classic" target="_blank">Deploy foundation models — serverless APIs and managed compute</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/foundry-models-overview" target="_blank">Select appropriate models for specific use cases</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-machine-learning-registries-mlops?view=azureml-api-2" target="_blank">Implement model versioning and production deployment strategies</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/provisioned-throughput-onboarding" target="_blank">Configure provisioned throughput units for high-volume workloads</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Prompt Versioning &amp; Management with Source Control</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/prompt-flow?view=foundry-classic" target="_blank">Design and develop prompts</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/flow-develop?view=foundry-classic" target="_blank">Create prompt variants and compare performance</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-train-model-git-integration?view=azureml-api-2" target="_blank">Implement version control for prompts using Git repositories</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 4 -->
+  <div class="domain">
+    <div class="domain-header" onclick="toggle(this)">
+      <div class="domain-num">04</div>
+      <div class="domain-info">
+        <div class="domain-title">GenAI Quality Assurance &amp; Observability</div>
+        <span class="domain-pct pct-green">10–15% of exam</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="domain-body">
+      <div class="subdomain">
+        <div class="subdomain-title">Configure Evaluation &amp; Validation for GenAI Apps and Agents</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/evaluate-generative-ai-app?view=foundry-classic" target="_blank">Create test datasets and data mapping for model evaluation</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators" target="_blank">Implement AI quality metrics — groundedness, relevance, coherence, fluency</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" target="_blank">Configure risk and safety evaluations for harmful content detection</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/evaluate-flow-results?view=foundry-classic" target="_blank">Set up automated evaluation workflows with built-in and custom metrics</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Observability for GenAI Applications and Agents</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/monitoring?view=foundry-classic" target="_blank">Examine continuous monitoring in Foundry</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/monitor-quality-safety?view=foundry-classic" target="_blank">Monitor performance metrics — latency, throughput, response times</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/monitoring" target="_blank">Track and optimize cost metrics — token consumption and resource usage</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/develop/trace-local-sdk?view=foundry-classic" target="_blank">Configure logging, tracing, and debugging for production troubleshooting</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 5 -->
+  <div class="domain">
+    <div class="domain-header" onclick="toggle(this)">
+      <div class="domain-num">05</div>
+      <div class="domain-info">
+        <div class="domain-title">Optimize GenAI Systems &amp; Model Performance</div>
+        <span class="domain-pct pct-yellow">10–15% of exam</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="domain-body">
+      <div class="subdomain">
+        <div class="subdomain-title">Optimize RAG Performance &amp; Accuracy</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation" target="_blank">Optimize retrieval — similarity thresholds, chunk sizes, retrieval strategies</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings" target="_blank">Select and fine-tune embedding models for domain-specific use cases</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview" target="_blank">Implement and optimize hybrid search (semantic + keyword-based retrieval)</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators" target="_blank">Evaluate and improve RAG performance using relevance metrics and A/B testing</a></li>
+        </ul>
+      </div>
+      <div class="subdomain">
+        <div class="subdomain-title">Implement Advanced Fine-Tuning &amp; Model Customization</div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview" target="_blank">Design and implement advanced fine-tuning methods (SFT, RFT)</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/fine-tuning?tabs=turbo" target="_blank">Create and manage synthetic data for fine-tuning</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/fine-tune-model-llama?view=foundry-classic" target="_blank">Monitor and optimize fine-tuned model performance</a></li>
+          <li class="topic-item"><span class="bullet"></span><a href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/deployments-overview?view=foundry-classic" target="_blank">Manage fine-tuned model from development through production deployment</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Study Resources -->
+<div class="resource-section">
+  <div class="res-header">📚 Core Study Resources</div>
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-card-title">Azure Machine Learning</div>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/machine-learning/?view=azureml-api-2" target="_blank">AML Documentation Hub</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2" target="_blank">MLOps v2 Architecture Guide</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/mlops-maturity-model" target="_blank">MLOps Maturity Model</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-setup-mlops-github-azure-ml?view=azureml-api-2" target="_blank">Set Up MLOps with GitHub</a>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">Microsoft Foundry (GenAI)</div>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank">Foundry Documentation Hub</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation" target="_blank">RAG in Foundry</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview" target="_blank">Fine-Tuning Overview</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/genaiops-for-mlops" target="_blank">GenAIOps for MLOps Teams</a>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">Infrastructure &amp; IaC</div>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-workspace-bicep?view=azureml-api-2" target="_blank">Deploy with Bicep</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-setup-mlops-azureml?view=azureml-api-2" target="_blank">MLOps with Azure DevOps</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-github-actions-machine-learning?view=azureml-api-2" target="_blank">GitHub Actions for AML</a>
+    </div>
+    <div class="res-card">
+      <div class="res-card-title">Exam Prep</div>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300" target="_blank">Official AI-300 Study Guide</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/" target="_blank">Exam Readiness Zone (Video)</a>
+      <a class="res-link" href="https://aka.ms/examdemo" target="_blank">Exam Sandbox / Demo</a>
+      <a class="res-link" href="https://learn.microsoft.com/en-us/answers/products/" target="_blank">Microsoft Q&amp;A Community</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Generated from <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300" style="color:inherit;opacity:0.6;" target="_blank">learn.microsoft.com/ai-300</a> · 
+  Exam in Beta · GA expected May 2026
+</footer>
+
+<script>
+  function toggle(header) {
+    header.classList.toggle('open');
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
